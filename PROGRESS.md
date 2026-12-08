@@ -4089,7 +4089,7 @@ Só a seção "Documentos pessoais do menor" (etapa 2). **Removidos** os botões
 
 ## Estado de publicação (2026-10-18) — PR #19 mesclado em `main`
 Publicados: data de nascimento do menor em listas (dia/mês/ano) e seleção de documentos do menor em lista suspensa por bloco (um botão "+ Adicionar outro documento"). Pendências inalteradas: migration do tipo `AUTORIZACAO_VIAGEM_MENOR` (necessária para enviar), revisão jurídica e teste ao vivo.
-/^>>>>>>> 77c5800/d
+
 ## RESET dos lançamentos financeiros (2026-12-08) — operação de dados, autorizada pelo usuário
 
 Pedido: repetir o reset de 31/08 — zerar os lançamentos mantendo os saldos atuais como ponto de partida.
@@ -4104,4 +4104,5 @@ Conferido depois: `lancamentos` = 0, identidade `saldo == saldo_inicial` OK nas 
 **Backup:** tabelas `bkp_lancamentos_20261208` (79 linhas) e `bkp_contas_20261208` (6 linhas), no próprio banco, com RLS ligado e sem policy (inacessíveis pela API pública). Podem ser apagadas quando não forem mais necessárias.
 
 Nota: limites por categoria e ledger de pró-labore ficam em `localStorage` do navegador — não foram tocados.
->>>>>>> 77c5800 (PROGRESS: registra reset dos lançamentos financeiros (08/12/2026))
+
+**Complemento (2026-12-08, mesmo dia):** a pedido do usuário, as 6 contas também foram zeradas (`saldo_inicial = 0` e `saldo = 0` em Sicredi, PagSeguro, Cofre de Notas, Cofre de Moedas, Fundo de Caixa e Caixa da Loja). Substitui os saldos "congelados" listados acima — o sistema começa tudo em R$ 0,00 e 0 lançamentos. Os valores anteriores continuam em `bkp_contas_20261208`.
