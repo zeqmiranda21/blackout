@@ -4089,3 +4089,19 @@ Só a seção "Documentos pessoais do menor" (etapa 2). **Removidos** os botões
 
 ## Estado de publicação (2026-10-18) — PR #19 mesclado em `main`
 Publicados: data de nascimento do menor em listas (dia/mês/ano) e seleção de documentos do menor em lista suspensa por bloco (um botão "+ Adicionar outro documento"). Pendências inalteradas: migration do tipo `AUTORIZACAO_VIAGEM_MENOR` (necessária para enviar), revisão jurídica e teste ao vivo.
+/^>>>>>>> 77c5800/d
+## RESET dos lançamentos financeiros (2026-12-08) — operação de dados, autorizada pelo usuário
+
+Pedido: repetir o reset de 31/08 — zerar os lançamentos mantendo os saldos atuais como ponto de partida.
+
+Feito via SQL direto (MCP Supabase), 1 transação com `SET LOCAL session_replication_role = replica`:
+- **Apagados:** `lancamentos` (79 linhas, de 01/10/2026 a 05/12/2026). `fechamentos_mensais`, `pix_recebidos`, `retiradas`, `sangria` e `grafica_despesas` já estavam com 0 linhas.
+- **Contas congeladas** (`saldo_inicial = saldo`): Sicredi **−438,05** · PagSeguro **137,04** · Cofre de Notas **520,00** · Cofre de Moedas **18,30** · Fundo de Caixa **160,00** · Caixa da Loja **160,00**.
+- **Mantidos:** `despesas_fixas` (5) e `planejamento_config` (1).
+
+Conferido depois: `lancamentos` = 0, identidade `saldo == saldo_inicial` OK nas 6 contas, `session_replication_role` de volta a `origin`.
+
+**Backup:** tabelas `bkp_lancamentos_20261208` (79 linhas) e `bkp_contas_20261208` (6 linhas), no próprio banco, com RLS ligado e sem policy (inacessíveis pela API pública). Podem ser apagadas quando não forem mais necessárias.
+
+Nota: limites por categoria e ledger de pró-labore ficam em `localStorage` do navegador — não foram tocados.
+>>>>>>> 77c5800 (PROGRESS: registra reset dos lançamentos financeiros (08/12/2026))
